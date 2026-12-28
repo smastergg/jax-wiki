@@ -131,6 +131,45 @@
       <div class="callout warn"><strong>状态：</strong>审核中。批准后把面板地址、SSH 主机信息补到这里（密码只放密码管理器，不写进 Wiki）。</div>
     </article>
 
+    <article data-cat="server" data-keywords="huggingface space 免费 ai gradio docker smastergg">
+      <h2><span class="status"></span>我的免费服务器：Hugging Face</h2>
+      <div class="meta">更新于 2026-12-28 · <span class="tag">服务器</span><span class="tag">Hugging Face</span><span class="tag">免费</span></div>
+      <p>2026 年 12 月 28 日邮箱注册并验证，免费 Space 已上线，未绑卡。</p>
+      <table>
+        <tr><th>Space 地址</th><td><a href="https://huggingface.co/spaces/smastergg/jax-wiki">huggingface.co/spaces/smastergg/jax-wiki</a></td></tr>
+        <tr><th>用户名</th><td><code>smastergg</code></td></tr>
+        <tr><th>类型</th><td>Static Space，Public，免费托管</td></tr>
+        <tr><th>能力</th><td>可新建 Gradio / Docker Space，免费 CPU 约 2 核 16 GB，适合 AI 演示和应用</td></tr>
+      </table>
+    </article>
+
+    <article data-cat="server" data-keywords="railway 免费 容器 $5 nginx 部署">
+      <h2><span class="status"></span>我的免费服务器：Railway</h2>
+      <div class="meta">更新于 2026-12-28 · <span class="tag">服务器</span><span class="tag">Railway</span><span class="tag">免费</span></div>
+      <p>2026 年 12 月 28 日用 GitHub 登录领取，未绑卡。先 30 天 $5 试用，之后 Free 每月 $5 额度。</p>
+      <table>
+        <tr><th>测试服务</th><td><a href="https://nginx-production-3bc67763.up.railway.app">nginx-production-3bc67763.up.railway.app</a>（nginx 容器）</td></tr>
+        <tr><th>项目</th><td>jax-hello，工作区 smastergg's Projects</td></tr>
+        <tr><th>额度</th><td>1 项目 3 服务，每服务最高 1 vCPU / 0.5 GB，0.5 GB 卷；Free 闲置休眠</td></tr>
+        <tr><th>控制台</th><td><a href="https://railway.com/">railway.com</a>（GitHub 登录）</td></tr>
+      </table>
+      <div class="callout warn"><strong>注意：</strong>服务一直开着会持续消耗额度，$5 约够 512 MB 内存跑满一个月；不用时停掉或等休眠。</div>
+    </article>
+
+    <article data-cat="server" data-keywords="neon postgres 数据库 免费 新加坡 jax-db">
+      <h2><span class="status"></span>我的免费数据库：Neon</h2>
+      <div class="meta">更新于 2026-12-28 · <span class="tag">数据库</span><span class="tag">Neon</span><span class="tag">免费</span></div>
+      <p>2026 年 12 月 28 日用 GitHub 登录领取，Free 计划未绑卡，长期免费 Postgres。</p>
+      <table>
+        <tr><th>项目</th><td>jax-db（新加坡 ap-southeast-1，Postgres 18）</td></tr>
+        <tr><th>Host</th><td><code>ep-raspy-glade-brooolz3-pooler.c-6.ap-southeast-1.aws.neon.tech</code></td></tr>
+        <tr><th>数据库 / 用户</th><td><code>neondb</code> / <code>neondb_owner</code>，端口 5432</td></tr>
+        <tr><th>额度</th><td>每项目 1 GB 存储、100 CU-hours/月，闲置自动缩容不暂停</td></tr>
+        <tr><th>账号清单表</th><td>数据库内 <code>accounts</code> 表记录各平台账号（不含明文密码，密码在 Secure Vault）</td></tr>
+        <tr><th>控制台</th><td><a href="https://console.neon.tech/">console.neon.tech</a>（GitHub 登录，连接串在 Connect 里看）</td></tr>
+      </table>
+    </article>
+
     <article data-cat="compare" data-keywords="oracle serv00 cloudflare 腾讯云 阿里云 azure 学生 免费对比 绑卡">
       <h2>免费服务器方案对比（2026-12 调研）</h2>
       <div class="meta">更新于 2026-12-28 · <span class="tag">对比</span><span class="tag">免费资源</span></div>
@@ -140,6 +179,8 @@
         <tr><th>Oracle Cloud Always Free</th><td>配置最强（ARM 约 2 核 12 GB、200 GB 存储、10 TB/月流量），永久免费；但必须绑信用卡/借记卡验证，没卡注册不了</td></tr>
         <tr><th>Serv00（已申请）</th><td>免绑卡长期免费共享主机：3 GB 存储、512 MB 内存、SSH、免费子域名；人工审核、90 天不登录删号、禁止代理/VPN。2026-12-28 已提交申请（用户名 jax），审核中</td></tr>
         <tr><th>Cloudflare Workers/Pages（已领）</th><td>免绑卡，每天 10 万次请求、不休眠；适合网站和 API，没有 SSH 和后台进程。Wiki 镜像已部署：jax-wiki.pages.dev</td></tr>
+        <tr><th>Hugging Face / Railway / Neon（已领）</th><td>HF 免费 Space（2 核 16 GB CPU）；Railway 每月 $5 额度免绑卡；Neon 免费 Postgres 1 GB/项目</td></tr>
+        <tr><th>Vercel（跳过）</th><td>账号已创建，手机号验证被风控封锁 12 小时，用户选择跳过；与 Cloudflare Pages 功能重叠</td></tr>
         <tr><th>腾讯云 / 阿里云试用</th><td>不用信用卡但要实名认证；腾讯云轻量 2核2G 免费约 1 个月，阿里云 300 元额度用 3 个月。短期好用，长期要付费</td></tr>
         <tr><th>Azure for Students / 阿里云学生计划</th><td>免绑卡额度大（Azure $100/年、阿里云 300 元券），但必须是在校学生</td></tr>
       </table>
@@ -166,7 +207,8 @@
         <li>✅ Wiki 已部署到 Render（jax-wiki.onrender.com）和 Cloudflare Pages（jax-wiki.pages.dev）双站。</li>
         <li>Serv00 审核通过后：登录面板确认，补齐 SSH 信息，设 90 天保活提醒。</li>
         <li>有自己的项目后，建 GitHub 仓库连上 Render，推送自动部署。</li>
-        <li>需要数据库时，评估 Neon / Supabase 免费档并接入。</li>
+        <li>✅ Neon 免费 Postgres 已领（jax-db，新加坡），账号清单已存入 accounts 表。</li>
+        <li>✅ Hugging Face Space、Railway 已领并部署测试服务。</li>
         <li>考虑绑定自定义域名（Render 免费档含 2 个自定义域名）。</li>
         <li>重要数据定期备份到本地，不只放在免费服务上。</li>
       </ul>

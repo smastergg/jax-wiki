@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jax 的 Wiki 知识库</title>
+<meta name="description" content="jax 的个人知识库：免费服务器、部署笔记与工具记录。">
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222c; --text:#e8eaf0; --muted:#9aa3b2;
+    --accent:#7c9cff; --accent2:#4ade80; --border:#262b36; --chip:#232936;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header{border-bottom:1px solid var(--border);background:linear-gradient(135deg,#151a26,#10131a);padding:40px 20px 28px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header .wrap{padding:0}
+  h1{margin:0 0 6px;font-size:32px;letter-spacing:.5px}
+  h1 .dot{color:var(--accent2)}
+  .subtitle{color:var(--muted);margin:0 0 20px}
+  .search{width:100%;max-width:560px;padding:12px 16px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:16px;outline:none}
+  .search:focus{border-color:var(--accent)}
+  .layout{display:grid;grid-template-columns:220px 1fr;gap:28px;padding:28px 0 60px}
+  @media(max-width:760px){.layout{grid-template-columns:1fr}}
+  nav{position:sticky;top:20px;align-self:start}
+  @media(max-width:760px){nav{position:static}}
+  nav h3{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:1px;margin:0 0 10px}
+  .cat{display:block;width:100%;text-align:left;background:none;border:none;color:var(--text);padding:9px 12px;border-radius:9px;cursor:pointer;font-size:15px}
+  .cat:hover{background:var(--panel2)}
+  .cat.active{background:var(--chip);color:#fff}
+  article{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:24px 26px;margin-bottom:20px}
+  article h2{margin:0 0 4px;font-size:22px}
+  .meta{color:var(--muted);font-size:13px;margin-bottom:14px}
+  .tag{display:inline-block;background:var(--chip);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px;margin-right:6px}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+  th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);width:34%}
+  code{background:var(--chip);padding:2px 7px;border-radius:6px;font-size:14px}
+  .callout{border-left:3px solid var(--accent2);background:var(--panel2);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+  .warn{border-left-color:#fbbf24}
+  ul{padding-left:22px}
+  footer{border-top:1px solid var(--border);color:var(--muted);padding:24px 0 40px;font-size:14px}
+  .empty{display:none;color:var(--muted);padding:30px 0;text-align:center}
+  .status{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent2);margin-right:7px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>jax 的 Wiki<span class="dot">.</span></h1>
+    <p class="subtitle">个人知识库 · 免费服务器、部署笔记与工具记录</p>
+    <input class="search" id="search" type="search" placeholder="搜索条目，例如：Render、休眠、Serv00…" aria-label="搜索知识库">
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav aria-label="分类">
+    <h3>分类</h3>
+    <button class="cat active" data-cat="all">全部条目</button>
+    <button class="cat" data-cat="server">我的服务器</button>
+    <button class="cat" data-cat="compare">方案对比</button>
+    <button class="cat" data-cat="ops">运维笔记</button>
+    <button class="cat" data-cat="todo">待办与想法</button>
+  </nav>
+
+  <main id="articles">
+    <article data-cat="server" data-keywords="render 免费 服务器 新加坡 jax-hello-world 部署 flask">
+      <h2><span class="status"></span>我的免费服务器：Render</h2>
+      <div class="meta">更新于 2026-12-28 · <span class="tag">服务器</span><span class="tag">Render</span><span class="tag">免费</span></div>
+      <p>2026 年 12 月 28 日领取并部署成功的海外免费容器服务。没绑卡、不是学生通道，长期免费档。</p>
+      <table>
+        <tr><th>服务地址</th><td><a href="https://jax-hello-world.onrender.com">jax-hello-world.onrender.com</a></td></tr>
+        <tr><th>平台 / 套餐</th><td>Render · Hobby 免费套餐，$0/月，未绑卡</td></tr>
+        <tr><th>区域</th><td>Singapore（新加坡，离中国最近的 Render 区域）</td></tr>
+        <tr><th>实例规格</th><td>Free 实例：512 MB 内存、0.1 CPU（共享）</td></tr>
+        <tr><th>每月额度</th><td>750 个免费实例小时、5 GB 出站带宽、500 分钟构建</td></tr>
+        <tr><th>当前部署</th><td>Render 官方 Flask 示例（render-examples/flask-hello-world），页面返回 “Hello, World!”</td></tr>
+        <tr><th>构建命令</th><td><code>pip install -r requirements.txt</code></td></tr>
+        <tr><th>启动命令</th><td><code>gunicorn app:app</code></td></tr>
+        <tr><th>控制台</th><td><a href="https://dashboard.render.com/">dashboard.render.com</a>（需登录）</td></tr>
+      </table>
+      <div class="callout warn"><strong>休眠规则：</strong>免费 Web Service 15 分钟无入站流量后休眠，下次访问自动唤醒，约需 1 分钟。休眠期间不计入 750 小时额度。</div>
+      <p><strong>为什么选它：</strong>没信用卡、不是学生，想长期免卡。Oracle、Google Cloud、AWS 的免费 VPS 都要绑卡；国内大厂免费试用只有 1–3 个月。Render 是少数免绑卡、长期免费、还有新加坡区域的容器平台。</p>
+    </article>
+
+    <article data-cat="compare" data-keywords="oracle serv00 cloudflare 腾讯云 阿里云 azure 学生 免费对比 绑卡">
+      <h2>免费服务器方案对比（2026-12 调研）</h2>
+      <div class="meta">更新于 2026-12-28 · <span class="tag">对比</span><span class="tag">免费资源</span></div>
+      <table>
+        <tr><th>方案</th><td><strong>条件与规格</strong></td></tr>
+        <tr><th>Render（已领）</th><td>免绑卡长期免费；512 MB 内存、750 小时/月、新加坡区域；15 分钟无流量休眠</td></tr>
+        <tr><th>Oracle Cloud Always Free</th><td>配置最强（ARM 约 2 核 12 GB、200 GB 存储、10 TB/月流量），永久免费；但必须绑信用卡/借记卡验证，没卡注册不了</td></tr>
+        <tr><th>Serv00（欧洲）</th><td>免绑卡长期免费共享主机：3 GB 存储、512 MB 内存、SSH、免费子域名；人工审核、90 天不登录删号、禁止代理/VPN。2026-12-28 核对时注册开放，名额约剩 2,323 个</td></tr>
+        <tr><th>Cloudflare Workers/Pages</th><td>免绑卡，每天 10 万次请求、不休眠；适合网站和 API，没有 SSH 和后台进程</td></tr>
+        <tr><th>腾讯云 / 阿里云试用</th><td>不用信用卡但要实名认证；腾讯云轻量 2核2G 免费约 1 个月，阿里云 300 元额度用 3 个月。短期好用，长期要付费</td></tr>
+        <tr><th>Azure for Students / 阿里云学生计划</th><td>免绑卡额度大（Azure $100/年、阿里云 300 元券），但必须是在校学生</td></tr>
+      </table>
+      <div class="callout"><strong>结论：</strong>没卡 + 非学生 + 长期免费 = 容器/共享主机（Render、Serv00、Cloudflare）；想要完整 VPS 必须先解决绑卡问题。</div>
+    </article>
+
+    <article data-cat="ops" data-keywords="运维 数据库 postgres neon supabase 备份 环境变量 安全 密码">
+      <h2>Render 运维笔记</h2>
+      <div class="meta">更新于 2026-12-28 · <span class="tag">运维</span><span class="tag">Render</span></div>
+      <ul>
+        <li><strong>本地文件不持久：</strong>服务休眠/重启后本地磁盘文件会丢，数据要放外部存储或数据库。</li>
+        <li><strong>免费 Postgres 只有 30 天：</strong>到期后 14 天宽限期，不升级就删除。长期数据库建议用 Neon / Supabase 等外部免费档。</li>
+        <li><strong>超额不会扣费（未绑卡时）：</strong>超出免费额度服务会被暂停，而不是收费。</li>
+        <li><strong>部署方式：</strong>连接 Git 仓库推送自动部署，或用 Docker 镜像；也支持公开 Git 仓库 URL 直接部署。</li>
+        <li><strong>安全：</strong>密码、API Key 只放环境变量和密码管理器，绝不写进公开仓库和公开网页（包括这个 Wiki）。</li>
+        <li><strong>免费档限制：</strong>每个工作区每类免费实例限 1 个；无免费后台 Worker、Cron Job 和持久磁盘。</li>
+      </ul>
+    </article>
+
+    <article data-cat="todo" data-keywords="待办 想法 项目 域名 数据库 机器人 api">
+      <h2>待办与想法</h2>
+      <div class="meta">更新于 2026-12-28 · <span class="tag">待办</span></div>
+      <ul>
+        <li>把这个 Wiki 部署到自己的免费服务上，替换掉 Hello World 示例。</li>
+        <li>有自己的项目后，建 GitHub 仓库连上 Render，推送自动部署。</li>
+        <li>需要数据库时，评估 Neon / Supabase 免费档并接入。</li>
+        <li>考虑绑定自定义域名（Render 免费档含 2 个自定义域名）。</li>
+        <li>重要数据定期备份到本地，不只放在免费服务上。</li>
+      </ul>
+    </article>
+
+    <p class="empty" id="empty">没有找到匹配的条目，换个关键词试试。</p>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">jax 的 Wiki 知识库 · 内容为个人笔记，免费服务的规格与政策以各平台官网为准。</div>
+</footer>
+
+<script>
+  const search = document.getElementById('search');
+  const articles = [...document.querySelectorAll('article')];
+  const empty = document.getElementById('empty');
+  let cat = 'all';
+  function apply(){
+    const q = search.value.trim().toLowerCase();
+    let visible = 0;
+    for(const a of articles){
+      const okCat = cat === 'all' || a.dataset.cat === cat;
+      const hay = (a.textContent + ' ' + (a.dataset.keywords||'')).toLowerCase();
+      const okQ = !q || hay.includes(q);
+      a.style.display = okCat && okQ ? '' : 'none';
+      if(okCat && okQ) visible++;
+    }
+    empty.style.display = visible ? 'none' : 'block';
+  }
+  search.addEventListener('input', apply);
+  document.querySelectorAll('.cat').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      cat = btn.dataset.cat;
+      apply();
+    });
+  });
+</script>
+</body>
+</html>

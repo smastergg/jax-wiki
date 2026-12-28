@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: jax-wiki
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .

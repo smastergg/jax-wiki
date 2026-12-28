@@ -44,12 +44,38 @@
   footer{border-top:1px solid var(--border);color:var(--muted);padding:24px 0 40px;font-size:14px}
   .empty{display:none;color:var(--muted);padding:30px 0;text-align:center}
   .status{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent2);margin-right:7px}
+  .status.pending{background:#fbbf24}
+  #login{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+  #login .box{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:34px 30px;width:100%;max-width:380px}
+  #login h1{font-size:26px;margin-bottom:4px}
+  #login p{color:var(--muted);margin:0 0 22px}
+  #login label{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px}
+  #login input{width:100%;padding:12px 14px;border-radius:11px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:16px;outline:none}
+  #login input:focus{border-color:var(--accent)}
+  #login button{width:100%;margin-top:22px;padding:13px;border:none;border-radius:11px;background:var(--accent);color:#fff;font-size:16px;cursor:pointer}
+  #login .err{color:#f87171;font-size:14px;min-height:20px;margin-top:12px}
+  .logout{background:none;border:1px solid var(--border);color:var(--muted);border-radius:9px;padding:7px 14px;cursor:pointer;font-size:14px;float:right}
+  .hidden{display:none!important}
 </style>
 </head>
 <body>
+<div id="login">
+  <div class="box">
+    <h1>jax 的 Wiki<span class="dot" style="color:var(--accent2)">.</span></h1>
+    <p>登录后查看知识库</p>
+    <label for="user">账号</label>
+    <input id="user" autocomplete="username" placeholder="账号">
+    <label for="pass">密码</label>
+    <input id="pass" type="password" autocomplete="current-password" placeholder="密码">
+    <button id="loginBtn">登录</button>
+    <div class="err" id="loginErr"></div>
+  </div>
+</div>
+<div id="app" class="hidden">
 <header>
   <div class="wrap">
     <h1>jax 的 Wiki<span class="dot">.</span></h1>
+    <button class="logout" id="logoutBtn">退出登录</button>
     <p class="subtitle">个人知识库 · 免费服务器、部署笔记与工具记录</p>
     <input class="search" id="search" type="search" placeholder="搜索条目，例如：Render、休眠、Serv00…" aria-label="搜索知识库">
   </div>
@@ -77,12 +103,44 @@
         <tr><th>实例规格</th><td>Free 实例：512 MB 内存、0.1 CPU（共享）</td></tr>
         <tr><th>每月额度</th><td>750 个免费实例小时、5 GB 出站带宽、500 分钟构建</td></tr>
         <tr><th>当前部署</th><td>Render 官方 Flask 示例（render-examples/flask-hello-world），页面返回 “Hello, World!”</td></tr>
+        <tr><th>Wiki 静态站</th><td><a href="https://jax-wiki.onrender.com">jax-wiki.onrender.com</a>（免费 Static Site，不休眠；源码仓库 <a href="https://github.com/smastergg/jax-wiki">github.com/smastergg/jax-wiki</a>，推送自动部署）</td></tr>
         <tr><th>构建命令</th><td><code>pip install -r requirements.txt</code></td></tr>
         <tr><th>启动命令</th><td><code>gunicorn app:app</code></td></tr>
         <tr><th>控制台</th><td><a href="https://dashboard.render.com/">dashboard.render.com</a>（需登录）</td></tr>
       </table>
       <div class="callout warn"><strong>休眠规则：</strong>免费 Web Service 15 分钟无入站流量后休眠，下次访问自动唤醒，约需 1 分钟。休眠期间不计入 750 小时额度。</div>
       <p><strong>为什么选它：</strong>没信用卡、不是学生，想长期免卡。Oracle、Google Cloud、AWS 的免费 VPS 都要绑卡；国内大厂免费试用只有 1–3 个月。Render 是少数免绑卡、长期免费、还有新加坡区域的容器平台。</p>
+    </article>
+
+    <article data-cat="server" data-keywords="cloudflare pages workers 免费 边缘 jax-wiki.pages.dev 部署">
+      <h2><span class="status"></span>我的免费服务器：Cloudflare</h2>
+      <div class="meta">更新于 2026-12-28 · <span class="tag">服务器</span><span class="tag">Cloudflare</span><span class="tag">免费</span></div>
+      <p>2026 年 12 月 28 日用 Gmail 注册并完成邮箱验证，免费计划，未绑卡。全球边缘节点，不休眠。</p>
+      <table>
+        <tr><th>Wiki 镜像站</th><td><a href="https://jax-wiki.pages.dev">jax-wiki.pages.dev</a>（Pages 项目 jax-wiki，Direct Upload 部署）</td></tr>
+        <tr><th>平台 / 套餐</th><td>Cloudflare 免费计划，未绑卡、未加自定义域名</td></tr>
+        <tr><th>Pages 额度</th><td>静态托管不限流量；每月 500 次构建；单站 20,000 个文件</td></tr>
+        <tr><th>Workers 额度</th><td>每天 100,000 次请求；每次 10ms CPU；适合 API、机器人、定时任务</td></tr>
+        <tr><th>其他免费资源</th><td>D1 数据库、KV 存储、R2 对象存储（10 GB）均有免费档</td></tr>
+        <tr><th>控制台</th><td><a href="https://dash.cloudflare.com/">dash.cloudflare.com</a>（需登录）</td></tr>
+      </table>
+      <div class="callout"><strong>定位：</strong>网站和 API 的主力免费平台；没有 SSH 和后台常驻进程，那类需求用 Render / Serv00。</div>
+    </article>
+
+    <article data-cat="server" data-keywords="serv00 免费主机 ssh 欧洲 波兰 jax.serv00.net 审核">
+      <h2><span class="status pending"></span>我的免费服务器：Serv00（审核中）</h2>
+      <div class="meta">更新于 2026-12-28 · <span class="tag">服务器</span><span class="tag">Serv00</span><span class="tag">免费</span></div>
+      <p>2026 年 12 月 28 日提交注册申请，等待人工审核（官方称数小时至 72 小时）。欧洲（波兰）免费共享主机，免绑卡、长期免费。</p>
+      <table>
+        <tr><th>用户名</th><td><code>jax</code>（审核通过后子域名为 jax.serv00.net）</td></tr>
+        <tr><th>规格</th><td>3 GB SSD、512 MB 内存、流量不限（合理使用）、15 个进程</td></tr>
+        <tr><th>能力</th><td>SSH 登录、100 个网站、MySQL ×10 + PostgreSQL ×3 + MongoDB ×3、3 个 TCP/UDP 端口、7 天备份</td></tr>
+        <tr><th>系统</th><td>FreeBSD 共享主机，无 root 权限</td></tr>
+        <tr><th>保活规则</th><td><strong>至少每 90 天登录一次控制面板</strong>，否则账号和数据会被删除</td></tr>
+        <tr><th>禁止用途</th><td>代理/VPN、挖矿、群发邮件等滥用行为，违规封号</td></tr>
+        <tr><th>官网</th><td><a href="https://www.serv00.com/">serv00.com</a></td></tr>
+      </table>
+      <div class="callout warn"><strong>状态：</strong>审核中。批准后把面板地址、SSH 主机信息补到这里（密码只放密码管理器，不写进 Wiki）。</div>
     </article>
 
     <article data-cat="compare" data-keywords="oracle serv00 cloudflare 腾讯云 阿里云 azure 学生 免费对比 绑卡">
@@ -92,8 +150,8 @@
         <tr><th>方案</th><td><strong>条件与规格</strong></td></tr>
         <tr><th>Render（已领）</th><td>免绑卡长期免费；512 MB 内存、750 小时/月、新加坡区域；15 分钟无流量休眠</td></tr>
         <tr><th>Oracle Cloud Always Free</th><td>配置最强（ARM 约 2 核 12 GB、200 GB 存储、10 TB/月流量），永久免费；但必须绑信用卡/借记卡验证，没卡注册不了</td></tr>
-        <tr><th>Serv00（欧洲）</th><td>免绑卡长期免费共享主机：3 GB 存储、512 MB 内存、SSH、免费子域名；人工审核、90 天不登录删号、禁止代理/VPN。2026-12-28 核对时注册开放，名额约剩 2,323 个</td></tr>
-        <tr><th>Cloudflare Workers/Pages</th><td>免绑卡，每天 10 万次请求、不休眠；适合网站和 API，没有 SSH 和后台进程</td></tr>
+        <tr><th>Serv00（已申请）</th><td>免绑卡长期免费共享主机：3 GB 存储、512 MB 内存、SSH、免费子域名；人工审核、90 天不登录删号、禁止代理/VPN。2026-12-28 已提交申请（用户名 jax），审核中</td></tr>
+        <tr><th>Cloudflare Workers/Pages（已领）</th><td>免绑卡，每天 10 万次请求、不休眠；适合网站和 API，没有 SSH 和后台进程。Wiki 镜像已部署：jax-wiki.pages.dev</td></tr>
         <tr><th>腾讯云 / 阿里云试用</th><td>不用信用卡但要实名认证；腾讯云轻量 2核2G 免费约 1 个月，阿里云 300 元额度用 3 个月。短期好用，长期要付费</td></tr>
         <tr><th>Azure for Students / 阿里云学生计划</th><td>免绑卡额度大（Azure $100/年、阿里云 300 元券），但必须是在校学生</td></tr>
       </table>
@@ -117,7 +175,8 @@
       <h2>待办与想法</h2>
       <div class="meta">更新于 2026-12-28 · <span class="tag">待办</span></div>
       <ul>
-        <li>把这个 Wiki 部署到自己的免费服务上，替换掉 Hello World 示例。</li>
+        <li>✅ Wiki 已部署到 Render（jax-wiki.onrender.com）和 Cloudflare Pages（jax-wiki.pages.dev）双站。</li>
+        <li>Serv00 审核通过后：登录面板确认，补齐 SSH 信息，设 90 天保活提醒。</li>
         <li>有自己的项目后，建 GitHub 仓库连上 Render，推送自动部署。</li>
         <li>需要数据库时，评估 Neon / Supabase 免费档并接入。</li>
         <li>考虑绑定自定义域名（Render 免费档含 2 个自定义域名）。</li>
@@ -132,7 +191,34 @@
 <footer>
   <div class="wrap">jax 的 Wiki 知识库 · 内容为个人笔记，免费服务的规格与政策以各平台官网为准。</div>
 </footer>
+</div>
 
+<script>
+  // 前端登录（仅防随手翻看，非真正安全防护；密码以 SHA-256 哈希校验）
+  const PASS_HASH = 'fb96ba806431452a5a1c4196cb600c00ff03dabe9f0a92c97da18ffc21275312';
+  const loginEl = document.getElementById('login');
+  const appEl = document.getElementById('app');
+  function showApp(){ loginEl.classList.add('hidden'); appEl.classList.remove('hidden'); }
+  if(sessionStorage.getItem('wiki-auth') === '1') showApp();
+  async function tryLogin(){
+    const u = document.getElementById('user').value.trim();
+    const p = document.getElementById('pass').value;
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(u + ':' + p));
+    const hex = [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+    if(u === 'jaxgakg' && hex === PASS_HASH){
+      sessionStorage.setItem('wiki-auth','1');
+      showApp();
+    }else{
+      document.getElementById('loginErr').textContent = '账号或密码不正确';
+    }
+  }
+  document.getElementById('loginBtn').addEventListener('click', tryLogin);
+  document.getElementById('pass').addEventListener('keydown', e=>{ if(e.key==='Enter') tryLogin(); });
+  document.getElementById('logoutBtn').addEventListener('click', ()=>{
+    sessionStorage.removeItem('wiki-auth');
+    location.reload();
+  });
+</script>
 <script>
   const search = document.getElementById('search');
   const articles = [...document.querySelectorAll('article')];

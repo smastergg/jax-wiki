@@ -1,6 +1,13 @@
 services:
   - type: web
     name: jax-wiki
-    runtime: static
-    buildCommand: ""
-    staticPublishPath: .
+    runtime: python
+    region: singapore
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: WIKI_USER
+        sync: false
+      - key: WIKI_PASSWORD
+        sync: false

@@ -59,23 +59,11 @@
 </style>
 </head>
 <body>
-<div id="login">
-  <div class="box">
-    <h1>jax 的 Wiki<span class="dot" style="color:var(--accent2)">.</span></h1>
-    <p>登录后查看知识库</p>
-    <label for="user">账号</label>
-    <input id="user" autocomplete="username" placeholder="账号">
-    <label for="pass">密码</label>
-    <input id="pass" type="password" autocomplete="current-password" placeholder="密码">
-    <button id="loginBtn">登录</button>
-    <div class="err" id="loginErr"></div>
-  </div>
-</div>
-<div id="app" class="hidden">
+
 <header>
   <div class="wrap">
     <h1>jax 的 Wiki<span class="dot">.</span></h1>
-    <button class="logout" id="logoutBtn">退出登录</button>
+    <a class="logout" href="/logout">退出登录</a>
     <p class="subtitle">个人知识库 · 免费服务器、部署笔记与工具记录</p>
     <input class="search" id="search" type="search" placeholder="搜索条目，例如：Render、休眠、Serv00…" aria-label="搜索知识库">
   </div>
@@ -191,34 +179,7 @@
 <footer>
   <div class="wrap">jax 的 Wiki 知识库 · 内容为个人笔记，免费服务的规格与政策以各平台官网为准。</div>
 </footer>
-</div>
 
-<script>
-  // 前端登录（仅防随手翻看，非真正安全防护；密码以 SHA-256 哈希校验）
-  const PASS_HASH = 'fb96ba806431452a5a1c4196cb600c00ff03dabe9f0a92c97da18ffc21275312';
-  const loginEl = document.getElementById('login');
-  const appEl = document.getElementById('app');
-  function showApp(){ loginEl.classList.add('hidden'); appEl.classList.remove('hidden'); }
-  if(sessionStorage.getItem('wiki-auth') === '1') showApp();
-  async function tryLogin(){
-    const u = document.getElementById('user').value.trim();
-    const p = document.getElementById('pass').value;
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(u + ':' + p));
-    const hex = [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
-    if(u === 'jaxgakg' && hex === PASS_HASH){
-      sessionStorage.setItem('wiki-auth','1');
-      showApp();
-    }else{
-      document.getElementById('loginErr').textContent = '账号或密码不正确';
-    }
-  }
-  document.getElementById('loginBtn').addEventListener('click', tryLogin);
-  document.getElementById('pass').addEventListener('keydown', e=>{ if(e.key==='Enter') tryLogin(); });
-  document.getElementById('logoutBtn').addEventListener('click', ()=>{
-    sessionStorage.removeItem('wiki-auth');
-    location.reload();
-  });
-</script>
 <script>
   const search = document.getElementById('search');
   const articles = [...document.querySelectorAll('article')];

@@ -34,7 +34,7 @@ button{width:100%;margin-top:22px;padding:13px;border:none;border-radius:11px;ba
 <label for="pass">密码</label>
 <input id="pass" name="pass" type="password" autocomplete="current-password" placeholder="密码" required>
 <button type="submit">登录</button>
-<div class="err">{error}</div>
+<div class="err">__ERROR__</div>
 </form></body></html>"""
 
 
@@ -48,8 +48,8 @@ def login():
         ):
             session["authed"] = True
             return redirect("/")
-        return LOGIN_PAGE.format(error="账号或密码不正确"), 401
-    return LOGIN_PAGE.format(error="")
+        return LOGIN_PAGE.replace("__ERROR__", "账号或密码不正确"), 401
+    return LOGIN_PAGE.replace("__ERROR__", "")
 
 
 @app.route("/logout")

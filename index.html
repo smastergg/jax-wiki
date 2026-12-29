@@ -56,6 +56,24 @@
   #login .err{color:#f87171;font-size:14px;min-height:20px;margin-top:12px}
   .logout{background:none;border:1px solid var(--border);color:var(--muted);border-radius:9px;padding:7px 14px;cursor:pointer;font-size:14px;float:right}
   .hidden{display:none!important}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+  .card{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+  .card .num{font-size:28px;font-weight:700;line-height:1.2}
+  .card .label{color:var(--muted);font-size:13px}
+  .badge{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;background:var(--chip);color:var(--accent2)}
+  .badge.pending{color:#fbbf24}
+  .badge.blocked{color:#f87171}
+  .chart{margin:14px 0}
+  .bar-row{display:grid;grid-template-columns:86px 1fr 44px;align-items:center;gap:10px;margin:5px 0;font-size:13px}
+  .bar-row .d{color:var(--muted);font-variant-numeric:tabular-nums}
+  .bar-track{background:var(--panel2);border-radius:6px;height:18px;overflow:hidden;display:flex}
+  .bar-seg{height:100%;min-width:0}
+  .seg-wiki{background:#7c9cff}.seg-lab{background:#4ade80}.seg-explorer{background:#fbbf24}
+  .legend{color:var(--muted);font-size:13px;margin:8px 0}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 5px 0 14px}
+  .legend i:first-child{margin-left:0}
+  .stats-note{color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
@@ -77,9 +95,72 @@
     <button class="cat" data-cat="compare">方案对比</button>
     <button class="cat" data-cat="ops">运维笔记</button>
     <button class="cat" data-cat="todo">待办与想法</button>
+    <button class="cat" data-cat="stats">📊 资源统计</button>
   </nav>
 
   <main id="articles">
+    <article data-cat="stats" data-keywords="统计 分析 仪表盘 点击量 访问量 资源总览 变现 待办 风险 dashboard stats">
+      <h2>📊 资源统计与分析</h2>
+      <div class="meta">更新于 2026-12-29 · <span class="tag">统计</span><span class="tag">分析</span><span class="tag">变现</span></div>
+      <p>从 2026-12-28 起两天内领取的全部免费资源与网站总览。原则：没卡、非学生、长期免绑卡、一平台一账号合规运营，靠内容流量慢慢变现。</p>
+
+      <div class="cards">
+        <div class="card"><div class="num">8</div><div class="label">已领取服务（不含 GitHub 基础账号）</div></div>
+        <div class="card"><div class="num">1</div><div class="label">审核中（Serv00）</div></div>
+        <div class="card"><div class="num">3</div><div class="label">对外网站（Wiki / 内容站 / 探索器）</div></div>
+        <div class="card"><div class="num">¥0</div><div class="label">至今花费（未绑卡、未付费）</div></div>
+        <div class="card"><div class="num">¥0</div><div class="label">至今收入（联盟/广告未接入）</div></div>
+      </div>
+
+      <h3>已领资源清单（按分类）</h3>
+      <table>
+        <tr><th>平台</th><td><strong>分类 · 额度 · 状态 · 到期/保活注意</strong></td></tr>
+        <tr><th>Render</th><td>托管 · Free 512 MB / 0.1 CPU、750 小时/月、新加坡 · <span class="badge">已领 12-28</span> · 闲置 15 分钟休眠，唤醒约 1 分钟；免费 Postgres 仅 30 天（未用）</td></tr>
+        <tr><th>Cloudflare</th><td>托管 · Pages 静态不限流量、Workers 10 万请求/天、D1/KV/R2 免费档 · <span class="badge">已领 12-28</span> · 不休眠，三站主力；R2 启用可能要绑卡，暂不用</td></tr>
+        <tr><th>Hugging Face</th><td>托管/AI · 免费 Space，CPU 约 2 核 16 GB · <span class="badge">已领 12-28</span> · Static Space 已上线</td></tr>
+        <tr><th>Railway</th><td>托管 · 30 天 $5 Trial（12-28 领，约 2027-01-27 到期），之后是否转每月 $5 Free 未确认 · <span class="badge pending">试用中</span> · nginx 测试服务常开会耗额度，不用时停掉</td></tr>
+        <tr><th>Serv00</th><td>托管（SSH 共享主机）· 3 GB SSD、512 MB、100 站、MySQL/Postgres/MongoDB · <span class="badge pending">审核中</span> · 12-28 提交，官方称数小时至 72 小时；批准后每 90 天必须登录面板保活</td></tr>
+        <tr><th>Neon</th><td>数据库 · Postgres 1 GB/项目、100 CU-hours/月、新加坡 · <span class="badge">已领 12-28</span> · 闲置缩容不暂停；账号清单存 accounts 表（无明文密码）</td></tr>
+        <tr><th>OpenRouter</th><td>AI API · 免费模型（:free）额度 · <span class="badge">已领 12-29</span> · Key 一次性显示，保存到 Secure Vault 尚未确认，别再丢</td></tr>
+        <tr><th>Gemini (AI Studio)</th><td>AI API · 免费层级额度 · <span class="badge">已领 12-29</span> · Key 可在 AI Studio 重看，保存状态未确认</td></tr>
+        <tr><th>Instagram</th><td>社交 · @jaxgakg，0 帖 0 粉 · <span class="badge">已领 12-29</span> · 未连接 Meta Accounts Center 代管，未发帖</td></tr>
+        <tr><th>GitHub</th><td>基础账号 · smastergg，Wiki 源码仓库 · 登录验证码发 QQ 邮箱，需本人提供</td></tr>
+        <tr><th>Vercel / Groq</th><td><span class="badge blocked">未领</span> Vercel 手机号验证被风控封锁后跳过；Groq 注册被 signup_blocked 拦截。都不必硬闯，功能有替代</td></tr>
+      </table>
+
+      <h3>网站清单</h3>
+      <table>
+        <tr><th>网站</th><td><strong>地址 · 平台 · 语言 · 变现状态</strong></td></tr>
+        <tr><th>Wiki 知识库（本站）</th><td><a href="https://jax-wiki.pages.dev">jax-wiki.pages.dev</a> + <a href="https://jax-wiki.onrender.com">jax-wiki.onrender.com</a> · Cloudflare Pages / Render 双站 · 中文 · 服务器端登录，私有不对外变现</td></tr>
+        <tr><th>免费服务器研究所</th><td><a href="https://free-server-lab.pages.dev">free-server-lab.pages.dev</a>（/en/ 英文版）· Cloudflare Pages · 中英双语 · 已做 GEO/SEO，未接联盟/广告，无自定义域名</td></tr>
+        <tr><th>免费资源探索器</th><td><a href="https://free-explorer-ann.pages.dev">free-explorer-ann.pages.dev</a>（/en/ 英文版）· Cloudflare Pages · 中英双语 · 36 个资源，每周一自动更新，未变现</td></tr>
+        <tr><th>测试服务</th><td>Render jax-hello-world、Railway nginx、HF Space jax-wiki · 仅验证可用性，不对外推广</td></tr>
+      </table>
+
+      <h3>每日点击量（最近 14 天）</h3>
+      <div class="legend"><i class="seg-wiki"></i>Wiki<i class="seg-lab"></i>内容站<i class="seg-explorer"></i>探索器</div>
+      <div class="chart" id="stats-chart"><p class="stats-note">统计加载中…</p></div>
+      <p class="stats-note" id="stats-summary"></p>
+      <p class="stats-note">说明：页面加载时向本站 /api/hit 上报一次，只按天、按站点聚合计数，不记录 IP、Cookie 或任何个人数据。接口公开，理论上可被刷量，并发计数也可能少量少计，所以只作流量趋势参考，不作精确统计。</p>
+
+      <h3>分析结论</h3>
+      <ul>
+        <li><strong>优势：</strong>零成本基建已成型——托管（Cloudflare+Render+HF+Railway）、数据库（Neon）、AI API（OpenRouter+Gemini）、社交（Instagram）齐全，且全部免绑卡、长期免费；内容站与探索器已双语 + GEO 优化，每周自动更新。</li>
+        <li><strong>短板：</strong>流量与收入都还是 0——没接联盟佣金、没广告、没自定义域名、Instagram 没发帖引流；两个 AI Key 的保存状态未确认，丢了要重建。</li>
+        <li><strong>风险：</strong>Railway 试用约 2027-01-27 到期且转 Free 未确认；Serv00 审核结果未出、批准后有 90 天保活义务；免费档政策随时可能收紧（如额度下调），重要数据要本地备份；一平台一账号，别多开薅额度被连坐封号。</li>
+        <li><strong>下一步：</strong>① 先把点击统计跑起来看真实流量；② 内容站持续更新实测文积累搜索流量，同步 Instagram 发帖引流；③ 有稳定流量后申请云厂商联盟佣金；④ 赚到第一笔钱再买自定义域名并申请 AdSense；⑤ Serv00 批准后补 SSH 主机用途（如定时任务/保活脚本）。</li>
+      </ul>
+
+      <h3>待办</h3>
+      <ul>
+        <li>确认 OpenRouter / Gemini Key 已保存进 Secure Vault。</li>
+        <li>Serv00 审核结果（自动监控中）；批准后登录面板、存凭据、设 90 天保活提醒。</li>
+        <li>Instagram 连接 Meta Accounts Center 并发第一帖，给内容站引流。</li>
+        <li>Railway nginx 测试服务停掉省额度，或换成真实项目；试用到期前确认转 Free。</li>
+        <li>流量起来后：申请联盟佣金 → 自定义域名 → AdSense。</li>
+      </ul>
+    </article>
+
     <article data-cat="server" data-keywords="render 免费 服务器 新加坡 jax-hello-world 部署 flask">
       <h2><span class="status"></span>我的免费服务器：Render</h2>
       <div class="meta">更新于 2026-12-28 · <span class="tag">服务器</span><span class="tag">Render</span><span class="tag">免费</span></div>
@@ -248,6 +329,37 @@
       apply();
     });
   });
+</script>
+
+<script>
+  // 本站点击上报（静默失败，不影响阅读）
+  try{fetch('https://jax-wiki.pages.dev/api/hit?site=wiki',{mode:'no-cors',keepalive:true}).catch(function(){});}catch(e){}
+  // 每日点击量图表（纯 CSS 柱状图，无外部库）
+  (function(){
+    var chart=document.getElementById('stats-chart');
+    var summary=document.getElementById('stats-summary');
+    if(!chart) return;
+    fetch('https://jax-wiki.pages.dev/api/stats').then(function(r){return r.json();}).then(function(data){
+      var days=(data&&data.days)||[];
+      var totals=(data&&data.totals)||{wiki:0,lab:0,explorer:0,all:0};
+      if(!data||!data.kvBound||!totals.all){
+        chart.innerHTML='<p class="stats-note">统计刚上线，访问后开始累计。</p>';
+        summary.textContent='';
+        return;
+      }
+      var max=Math.max.apply(null,days.map(function(d){return d.total;}).concat([1]));
+      chart.innerHTML=days.map(function(d){
+        function seg(cls,v){return v?'<div class="bar-seg '+cls+'" style="width:'+(v/max*100)+'%"></div>':'';}
+        return '<div class="bar-row" title="'+d.date+' Wiki '+d.wiki+' / 内容站 '+d.lab+' / 探索器 '+d.explorer+'">'
+          +'<span class="d">'+d.date.slice(5)+'</span>'
+          +'<div class="bar-track">'+seg('seg-wiki',d.wiki)+seg('seg-lab',d.lab)+seg('seg-explorer',d.explorer)+'</div>'
+          +'<span>'+d.total+'</span></div>';
+      }).join('');
+      summary.textContent='近 14 天合计 '+totals.all+' 次（Wiki '+totals.wiki+' / 内容站 '+totals.lab+' / 探索器 '+totals.explorer+'），按 Asia/Shanghai 日期统计。';
+    }).catch(function(){
+      chart.innerHTML='<p class="stats-note">统计刚上线，访问后开始累计。</p>';
+    });
+  })();
 </script>
 </body>
 </html>
